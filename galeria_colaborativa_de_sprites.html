@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiSala — Galeria Colaborativa de Sprites</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+    /* Fundo quadriculado estilo transparência de editor pixel art */
+    .checkerboard {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    /* Cenários Temáticos da Sala e Palco dos Personagens */
+    body.theme-dark-grid {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .stage-dark-grid {
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(-45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0f172a 75%),
+        linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    body.theme-steam-neon {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(217, 70, 239, 0.18), transparent 40%),
+        linear-gradient(to right, rgba(34, 211, 238, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 70, 239, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+    .stage-steam-neon {
+      background: radial-gradient(circle at center, #164e63 0%, #090d16 100%);
+      box-shadow: inset 0 0 24px rgba(34, 211, 238, 0.35);
+    }
+
+    body.theme-sky-8bit {
+      background-color: #38bdf8;
+      background-image:
+        radial-gradient(circle at 18% 22%, #ffffff 0 22px, transparent 23px),
+        radial-gradient(circle at 22% 20%, #ffffff 0 28px, transparent 29px),
+        radial-gradient(circle at 26% 22%, #ffffff 0 20px, transparent 21px),
+        radial-gradient(circle at 75% 16%, #ffffff 0 18px, transparent 19px),
+        radial-gradient(circle at 79% 14%, #ffffff 0 24px, transparent 25px),
+        radial-gradient(circle at 83% 16%, #ffffff 0 16px, transparent 17px),
+        linear-gradient(180deg, #38bdf8 0%, #7dd3fc 78%, #4ade80 78%, #22c55e 100%);
+      background-attachment: fixed;
+    }
+    .stage-sky-8bit {
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 75%, #4ade80 75%, #16a34a 100%);
+    }
+
+    body.theme-forest-pixel {
+      background-color: #064e3b;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.22), transparent 60%),
+        linear-gradient(to right, rgba(16, 185, 129, 0.12) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.12) 2px, transparent 2px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+    }
+    .stage-forest-pixel {
+      background: linear-gradient(180deg, #065f46 0%, #047857 74%, #78350f 74%, #451a03 100%);
+    }
+
+    body.theme-space-galaxy {
+      background-color: #050816;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 90px 40px, #fde047, transparent),
+        radial-gradient(2px 2px at 160px 120px, #38bdf8, transparent),
+        radial-gradient(2px 2px at 230px 70px, #ffffff, transparent),
+        radial-gradient(2px 2px at 300px 150px, #f472b6, transparent),
+        radial-gradient(circle at 70% 25%, rgba(124, 58, 237, 0.28), transparent 45%);
+      background-size: 320px 200px, 320px 200px, 320px 200px, 320px 200px, 320px 200px, 100% 100%;
+    }
+    .stage-space-galaxy {
+      background-color: #0b1026;
+      background-image:
+        radial-gradient(2px 2px at 25px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 110px 45px, #fde047, transparent),
+        radial-gradient(2px 2px at 65px 120px, #38bdf8, transparent),
+        radial-gradient(2px 2px at 140px 135px, #ffffff, transparent),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.3), transparent 70%);
+    }
+
+    /* Borda estilo cartucho/retro suave */
+    .retro-shadow {
+      box-shadow: 4px 4px 0px 0px #1e293b;
+    }
+    .retro-shadow-sm {
+      box-shadow: 2px 2px 0px 0px #1e293b;
+    }
+    canvas.pixel-canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Barra de Notificações (Toast) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Cabeçalho -->
+  <header class="bg-white/95 backdrop-blur-xs border-b-2 border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 bg-indigo-600 border-2 border-slate-800 rounded-lg flex items-center justify-center retro-shadow-sm group-hover:bg-indigo-500 transition">
+          <!-- Ícone Pixel Art SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4 2h8v2h2v6h-2v2h-2v2H6v-2H4v-2H2V4h2V2zm2 4v2h2V6H6zm4 0v2h2V6h-2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-pixel text-sm sm:text-base text-slate-900 tracking-tight">DigiSala</h1>
+          <p class="text-xs text-slate-500 font-medium">Galeria Colaborativa de Sprites</p>
+        </div>
+      </button>
+
+      <!-- Controles quando dentro de uma sala -->
+      <div id="header-room-controls" class="hidden flex items-center gap-2 flex-wrap">
+        <!-- Botão Modo Admin (Discreto e acessível) -->
+        <button id="btn-admin-toggle" onclick="handleAdminButtonClick()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm rounded-lg border-2 border-slate-800 retro-shadow-sm flex items-center gap-1.5 transition active:translate-y-0.5">
+          <svg id="admin-lock-icon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="admin-btn-label">Modo Admin</span>
+        </button>
+
+        <button onclick="copyRoomLink()" class="px-3 py-2 bg-amber-300 hover:bg-amber-400 text-slate-900 font-semibold text-xs sm:text-sm rounded-lg border-2 border-slate-800 retro-shadow-sm flex items-center gap-1.5 transition active:translate-y-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>Copiar Link da Sala</span>
+        </button>
+        <button onclick="openPublishModal()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm rounded-lg border-2 border-slate-800 retro-shadow-sm flex items-center gap-1.5 transition active:translate-y-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Publicar Personagem</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- Status de Carregamento -->
+    <div id="loading-screen" class="flex flex-col items-center justify-center py-20">
+      <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+      <p class="text-slate-600 font-medium">Conectando à galeria...</p>
+    </div>
+
+    <!-- TELA INICIAL: Criar ou Entrar em uma Sala -->
+    <section id="home-view" class="hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-full text-xs font-semibold">
+          Exposição Interativa em Sala de Aula
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+          Compartilhe os personagens criados pela turma!
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Crie uma sala para sua turma ou projeto, envie o link para as alunas e veja todos os sprites <strong>.json</strong> ganharem vida na vitrine em tempo real.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- Card 1: Criar Nova Sala (Professora) -->
+        <div class="bg-white rounded-2xl border-2 border-slate-800 p-6 retro-shadow flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 bg-indigo-100 text-indigo-700 border-2 border-slate-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Criar Nova Sala</h3>
+            <p class="text-sm text-slate-500 mb-5">
+              Ideal para professores organizarem exposições por turma, oficina ou tema.
+            </p>
+            <form id="create-room-form" class="space-y-4">
+              <div>
+                <label for="new-room-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Nome da Sala / Turma
+                </label>
+                <input
+                  type="text"
+                  id="new-room-name"
+                  required
+                  maxlength="50"
+                  placeholder="Ex: Turma A - Robótica Criativa"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label for="new-room-teacher" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Nome do(a) Professor(a) <span class="text-slate-400 font-normal">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="new-room-teacher"
+                  maxlength="40"
+                  placeholder="Ex: Profª Camila"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                id="btn-create-room"
+                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl border-2 border-slate-800 retro-shadow-sm transition active:translate-y-0.5 text-sm"
+              >
+                Criar Sala e Gerar Link
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Card 2: Entrar em uma Sala Existente -->
+        <div class="bg-white rounded-2xl border-2 border-slate-800 p-6 retro-shadow flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 bg-emerald-100 text-emerald-700 border-2 border-slate-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Entrar em uma Sala</h3>
+            <p class="text-sm text-slate-500 mb-5">
+              Recebeu um código da sua professora? Digite abaixo para abrir a galeria da turma.
+            </p>
+            <form id="join-room-form" class="space-y-4">
+              <div>
+                <label for="join-room-code" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Código da Sala
+                </label>
+                <input
+                  type="text"
+                  id="join-room-code"
+                  required
+                  maxlength="20"
+                  placeholder="Ex: ROBO-2026"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none text-sm uppercase font-mono tracking-wider"
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl border-2 border-slate-800 retro-shadow-sm transition active:translate-y-0.5 text-sm"
+              >
+                Acessar Galeria da Sala
+              </button>
+            </form>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <p class="text-xs text-slate-500 mb-2">Quer testar como funciona antes de criar a sua?</p>
+            <button
+              type="button"
+              onclick="enterRoom('DEMO-PET')"
+              class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl border border-slate-300 text-xs flex items-center justify-center gap-2 transition"
+            >
+              <span>✨ Abrir Sala de Demonstração (DEMO-PET)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salas Acessadas / Criadas Recentemente (Session/Memory + URL) -->
+      <div id="recent-rooms-section" class="hidden max-w-4xl mx-auto bg-white rounded-2xl border-2 border-slate-800 p-6 retro-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span>📂 Salas Recentes nesta Sessão</span>
+          </h3>
+        </div>
+        <div id="recent-rooms-list" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TELA DA SALA: Galeria de Sprites -->
+    <section id="room-view" class="hidden space-y-6">
+      <!-- Banner de Informações da Sala -->
+      <div class="bg-white/95 backdrop-blur-xs rounded-2xl border-2 border-slate-800 p-5 sm:p-6 retro-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="goHome()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              ← Todas as salas
+            </button>
+            <span class="text-slate-300">|</span>
+            <span class="px-2.5 py-0.5 bg-slate-900 text-amber-300 font-mono text-xs font-bold rounded-md">
+              CÓDIGO: <span id="display-room-code">---</span>
+            </span>
+            <span id="admin-active-badge" class="hidden px-2.5 py-0.5 bg-purple-600 text-white text-xs font-bold rounded-md border border-slate-900 flex items-center gap-1">
+              <span>🛡️ Admin Ativo</span>
+            </span>
+          </div>
+          <h2 id="display-room-name" class="text-xl sm:text-2xl font-bold text-slate-900">Carregando sala...</h2>
+          <p id="display-room-meta" class="text-xs sm:text-sm text-slate-500"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Botão Exclusivo Admin: Editar Cenário da Sala -->
+          <button
+            id="btn-edit-scenery"
+            onclick="openSceneryModal()"
+            class="hidden px-3.5 py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm rounded-xl border-2 border-slate-800 retro-shadow-sm flex items-center gap-2 transition active:translate-y-0.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>Editar Cenário da Sala</span>
+          </button>
+
+          <div class="px-4 py-2 bg-indigo-50 border-2 border-slate-800 rounded-xl text-center">
+            <span id="sprites-count" class="block text-lg font-bold text-indigo-700 leading-none">0</span>
+            <span class="text-[11px] font-semibold text-slate-600 uppercase">Personagens</span>
+          </div>
+
+          <button
+            onclick="openPublishModal()"
+            class="px-4 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm rounded-xl border-2 border-slate-800 retro-shadow-sm flex items-center gap-2 transition active:translate-y-0.5"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>+ Publicar Personagem</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade de Personagens (Visualização 3x3) -->
+      <div id="sprites-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <!-- Cards inseridos via JS -->
+      </div>
+
+      <!-- Paginação 3x3 (Exibida quando houver mais de 9 personagens) -->
+      <div id="pagination-controls" class="hidden flex items-center justify-center gap-3 pt-2">
+        <button id="btn-prev-page" onclick="changeGalleryPage(-1)" class="px-3.5 py-2 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-xs rounded-xl border-2 border-slate-800 retro-shadow-sm transition">
+          ← Anterior
+        </button>
+        <span id="pagination-info" class="px-3 py-1.5 bg-white/95 border-2 border-slate-800 rounded-xl text-xs font-bold text-slate-800">
+          Página 1 de 1
+        </span>
+        <button id="btn-next-page" onclick="changeGalleryPage(1)" class="px-3.5 py-2 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-xs rounded-xl border-2 border-slate-800 retro-shadow-sm transition">
+          Próxima →
+        </button>
+      </div>
+
+      <!-- Estado Vazio -->
+      <div id="empty-gallery" class="hidden bg-white/95 rounded-2xl border-2 border-dashed border-slate-300 p-12 text-center max-w-lg mx-auto">
+        <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl border-2 border-slate-800 flex items-center justify-center mx-auto mb-4 retro-shadow-sm">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-1">Nenhum personagem publicado ainda</h3>
+        <p class="text-sm text-slate-500 mb-5">
+          Seja a primeira! Clique no botão abaixo para enviar o arquivo <strong>.json</strong> do seu personagem e mostrar para toda a turma.
+        </p>
+        <button onclick="openPublishModal()" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm rounded-xl border-2 border-slate-800 retro-shadow-sm transition">
+          + Publicar Primeiro Personagem
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: Autenticação de Administrador -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-slate-800 retro-shadow max-w-sm w-full overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white border-b-2 border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>🔐</span>
+          <h3 class="font-pixel text-xs">Modo Administrador</h3>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="p-1 hover:bg-slate-800 rounded-lg transition" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="admin-login-form" class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Digite a senha de administrador para liberar a edição do cenário da sala e a exclusão de publicações.
+        </p>
+        <div>
+          <label for="admin-password-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+            Senha de Administrador
+          </label>
+          <input
+            type="password"
+            id="admin-password-input"
+            required
+            placeholder="Digite a senha..."
+            class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-purple-600 focus:outline-none text-sm"
+          />
+          <p id="admin-password-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+            Senha incorreta. Tente novamente.
+          </p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl border-2 border-slate-800 retro-shadow-sm text-sm">
+            Entrar como Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Editar Cenário de Fundo da Sala (Exclusivo Admin) -->
+  <div id="scenery-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border-2 border-slate-800 retro-shadow max-w-xl w-full my-auto overflow-hidden">
+      <div class="px-6 py-4 bg-purple-600 text-white border-b-2 border-slate-800 flex items-center justify-between">
+        <h3 class="font-pixel text-xs sm:text-sm">Cenário de Fundo da Sala</h3>
+        <button onclick="closeSceneryModal()" class="p-1 hover:bg-purple-500 rounded-lg transition" aria-label="Fechar">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <p class="text-xs sm:text-sm text-slate-600">
+          Escolha um cenário temático para esta sala. A mudança será aplicada imediatamente para todas as alunas conectadas!
+        </p>
+
+        <!-- Grade de Temas Predefinidos -->
+        <div id="scenery-presets-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Inserido via JS -->
+        </div>
+
+        <!-- Seção de Cor / Gradiente Personalizado -->
+        <div id="custom-scenery-controls" class="hidden p-4 rounded-xl bg-slate-50 border-2 border-slate-200 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Personalizar Cores do Cenário</h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="custom-bg-color" class="block text-xs font-semibold text-slate-600 mb-1">Cor Principal (Fundo)</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="custom-bg-color" value="#1e1b4b" class="w-10 h-10 rounded cursor-pointer border border-slate-300" />
+                <span id="custom-bg-hex" class="text-xs font-mono text-slate-700">#1E1B4B</span>
+              </div>
+            </div>
+            <div>
+              <label for="custom-accent-color" class="block text-xs font-semibold text-slate-600 mb-1">Cor de Destaque (Gradiente)</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="custom-accent-color" value="#4f46e5" class="w-10 h-10 rounded cursor-pointer border border-slate-300" />
+                <span id="custom-accent-hex" class="text-xs font-mono text-slate-700">#4F46E5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2 border-t border-slate-200">
+          <button type="button" onclick="closeSceneryModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">
+            Cancelar
+          </button>
+          <button type="button" id="btn-save-scenery" onclick="saveRoomScenery()" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl border-2 border-slate-800 retro-shadow-sm text-sm transition active:translate-y-0.5">
+            Salvar Cenário para a Turma
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Publicar Novo Personagem -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border-2 border-slate-800 retro-shadow max-w-2xl w-full my-auto overflow-hidden">
+      <!-- Topo Modal -->
+      <div class="px-6 py-4 bg-indigo-600 text-white border-b-2 border-slate-800 flex items-center justify-between">
+        <h3 class="font-pixel text-xs sm:text-sm">Publicar Personagem</h3>
+        <button onclick="closePublishModal()" class="p-1 hover:bg-indigo-500 rounded-lg transition" aria-label="Fechar">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="publish-form" class="p-6 space-y-5 max-h-[85vh] overflow-y-auto">
+        <div class="grid md:grid-cols-5 gap-6">
+          <!-- Coluna Esquerda: Campos de Texto -->
+          <div class="md:col-span-3 space-y-4">
+            <div>
+              <label for="char-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Nome do Personagem *
+              </label>
+              <input
+                type="text"
+                id="char-name"
+                required
+                maxlength="40"
+                placeholder="Ex: RoboDourado 3000"
+                class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="char-creators" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Nome dos Criadores / Grupo *
+              </label>
+              <input
+                type="text"
+                id="char-creators"
+                required
+                maxlength="60"
+                placeholder="Ex: Lucas, Maria e João"
+                class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="char-desc" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Pequena Descrição *
+              </label>
+              <textarea
+                id="char-desc"
+                required
+                rows="3"
+                maxlength="220"
+                placeholder="Conte a história, poderes ou personalidade do seu pet virtual..."
+                class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm resize-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Pré-visualização ao Vivo -->
+          <div class="md:col-span-2 flex flex-col items-center justify-center bg-slate-50 rounded-xl border-2 border-slate-200 p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Pré-visualização</span>
+            <div class="w-40 h-40 checkerboard rounded-xl border-2 border-slate-800 flex items-center justify-center overflow-hidden shadow-inner">
+              <canvas id="preview-canvas" width="160" height="160" class="pixel-canvas w-full h-full"></canvas>
+            </div>
+            <p id="preview-status" class="text-xs text-slate-500 mt-2 text-center">
+              Envie ou cole o arquivo .json abaixo
+            </p>
+          </div>
+        </div>
+
+        <!-- Upload ou Colar JSON -->
+        <div class="space-y-3 pt-2 border-t border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Arquivo Sprite (.json) *
+            </label>
+            <label class="cursor-pointer px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>Selecionar arquivo .json</span>
+              <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+
+          <textarea
+            id="json-text-input"
+            rows="4"
+            required
+            placeholder='Ou cole aqui o conteúdo do seu arquivo JSON (ex: {"version": 2, "size": 32, "grid": [...]})'
+            class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-xs font-mono bg-slate-50"
+          ></textarea>
+          <p id="json-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onclick="closePublishModal()"
+            class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            id="btn-submit-sprite"
+            class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl border-2 border-slate-800 retro-shadow-sm text-sm transition active:translate-y-0.5"
+          >
+            Publicar na Galeria
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmar Exclusão (Substitui confirm() nativo) -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-slate-800 retro-shadow max-w-sm w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Excluir Personagem?</h3>
+      <p class="text-sm text-slate-600">
+        Tem certeza que deseja remover <strong id="delete-target-name">este personagem</strong> da sala? Esta ação não pode ser desfeita.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">
+          Cancelar
+        </button>
+        <button id="confirm-delete-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl border-2 border-slate-800 text-sm">
+          Sim, Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs & Lógica da Aplicação -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, onSnapshot, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Configuração do Ambiente Firebase
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'digisala-default';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+     apiKey: "SUA_API_KEY_AQUI",
+     authDomain: "seu-projeto.firebaseapp.com",
+     projectId: "seu-projeto",
+     storageBucket: "seu-projeto.firebasestorage.app",
+     messagingSenderId: "123456789",
+     appId: "1:123456789:web:abcdef"
+   };
+    const ADMIN_SECRET = 'steam123';
+
+    let app, auth, db;
+    let currentUser = null;
+    let currentRoomId = null;
+    let unsubscribeSprites = null;
+    let unsubscribeRoomDoc = null;
+    let parsedSpriteData = null;
+    let spriteToDeleteId = null;
+    let cachedRoomSprites = [];
+    let currentGalleryPage = 1;
+    const ITEMS_PER_PAGE = 9; // Grade 3x3 (9 publicações por página)
+    const recentRoomsMemory = [];
+
+    // Estado de Administrador (salvo em sessionStorage durante a sessão)
+    let isAdminAuthenticated = sessionStorage.getItem('digisala_admin_auth') === 'true';
+
+    // Definição dos Cenários Temáticos
+    const SCENERY_THEMES = [
+      {
+        id: 'dark-grid',
+        name: 'Grade Pixel Escura (Padrão)',
+        desc: 'Contraste escuro moderno ideal para destacar cores vibrantes.',
+        previewClass: 'stage-dark-grid',
+        bodyClass: 'theme-dark-grid',
+        stageClass: 'stage-dark-grid'
+      },
+      {
+        id: 'steam-neon',
+        name: 'Laboratório STEAM / Neon Cyber',
+        desc: 'Grade futurista ciano e magenta com brilho tecnológico.',
+        previewClass: 'stage-steam-neon',
+        bodyClass: 'theme-steam-neon',
+        stageClass: 'stage-steam-neon'
+      },
+      {
+        id: 'sky-8bit',
+        name: 'Céu Retro 8-Bit',
+        desc: 'Céu azul ensolarado com nuvens pixeladas e gramado.',
+        previewClass: 'stage-sky-8bit',
+        bodyClass: 'theme-sky-8bit',
+        stageClass: 'stage-sky-8bit'
+      },
+      {
+        id: 'forest-pixel',
+        name: 'Floresta Encantada Pixel',
+        desc: 'Tons esmeralda e terra de aventura clássica.',
+        previewClass: 'stage-forest-pixel',
+        bodyClass: 'theme-forest-pixel',
+        stageClass: 'stage-forest-pixel'
+      },
+      {
+        id: 'space-galaxy',
+        name: 'Espaço Sideral / Galáxia',
+        desc: 'Cosmos estrelado profundo para personagens espaciais.',
+        previewClass: 'stage-space-galaxy',
+        bodyClass: 'theme-space-galaxy',
+        stageClass: 'stage-space-galaxy'
+      },
+      {
+        id: 'custom',
+        name: 'Cor Sólida / Gradiente Personalizado',
+        desc: 'Escolha livremente as cores de fundo e destaque da sala.',
+        previewClass: '',
+        bodyClass: '',
+        stageClass: ''
+      }
+    ];
+
+    let currentRoomScenery = {
+      themeId: 'dark-grid',
+      customBg: '#1e1b4b',
+      customAccent: '#4f46e5'
+    };
+    let selectedModalScenery = { ...currentRoomScenery };
+
+    // Sprite de Demonstração exato fornecido pelo usuário (micropet-32x32-robot.json)
+    const SAMPLE_ROBOT_JSON = {
+      version: 2,
+      size: 32,
+      baseChar: "robot",
+      savedAt: "2026-12-08T01:53:40.538Z",
+      grid: [
+        [".",".",".",".",".",".",".",".",".",".",".",".","#111111",".",".",".",".","#111111","#111111",".",".",".",".",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".","#111111",".",".",".","#111111","#111111",".","#111111","#111111","#111111",".",".",".",".",".","#111111",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".","#111111","#111111","#111111","#111111","#111111","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#111111","#111111","#111111","#111111","#111111",".",".",".",".",".","."],
+        [".",".",".",".",".","#1e293b","#111111","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#735f12","#735f12","#735f12","#ead995","#ead995","#ead995","#111111","#1e293b",".",".",".",".","."],
+        [".",".",".",".",".","#1e293b","#ead995","#ead995","#735f12","#735f12","#735f12","#735f12","#735f12","#ead995","#ead995","#ead995","#ead995","#ead995","#735f12","#735f12","#ead995","#735f12","#735f12","#735f12","#ead995","#111111","#111111",".",".",".",".","."],
+        [".",".",".",".","#1e293b","#1e293b","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#1e293b","#1e293b",".",".",".","."],
+        [".",".",".",".","#1e293b","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#ead995","#735f12","#ead995","#ead995","#ead995","#111111","#111111",".",".","."],
+        [".",".",".","#111111","#111111","#ead995","#ead995","#ead995","#735f12","#e2e8f0","#111111","#e2e8f0","#735f12","#ead995","#ead995","#ead995","#ead995","#ead995","#735f12","#e2e8f0","#111111","#e2e8f0","#e2e8f0","#735f12","#ead995","#ead995","#ead995","#ead995","#111111","#111111",".","."],
+        [".",".",".","#111111","#ead995","#ead995","#ead995","#ead995","#735f12","#e2e8f0","#e2e8f0","#e2e8f0","#735f12","#ead995","#735f12","#ead995","#735f12","#ead995","#ead995","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#ead995","#ead995","#ead995","#ead995","#ead995","#111111","#111111",".","."],
+        [".",".",".","#111111","#ead995","#ead995","#ead995","#ead995","#ead995","#e2e8f0","#e2e8f0","#e2e8f0","#ead995","#ead995","#735f12","#735f12","#735f12","#ead995","#ead995","#ead995","#e2e8f0","#e2e8f0","#e2e8f0","#ead995","#ead995","#ead995","#ead995","#ead995","#111111",".",".","."],
+        [".",".",".","#111111","#111111","#111111","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#735f12","#735f12","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#111111","#111111","#111111",".",".","."],
+        [".",".",".",".","#1e293b","#111111","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#111111","#1e293b",".",".",".","."],
+        [".",".",".",".",".","#1e293b","#475569","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#111111","#111111","#111111","#111111","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#ead995","#475569","#1e293b",".",".",".",".","."],
+        [".",".",".",".",".",".","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b",".",".",".",".",".","."],
+        [".",".",".",".",".","#1e293b","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#ead995","#ead995","#ead995","#ead995","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#1e293b",".",".",".",".","."],
+        [".",".","#1e293b","#1e293b","#1e293b","#1e293b","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#e2e8f0","#e2e8f0","#e2e8f0","#0284c7","#0284c7","#1e293b","#1e293b","#1e293b","#1e293b",".","."],
+        [".","#1e293b","#0284c7","#0284c7","#0284c7","#0284c7","#1e293b","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#e2e8f0","#0284c7","#e2e8f0","#0284c7","#1e293b","#0284c7","#0284c7","#0284c7","#0284c7","#1e293b","."],
+        [".","#1e293b","#ead995","#ead995","#ead995","#ead995","#1e293b","#111111","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#0284c7","#1e293b","#ead995","#ead995","#ead995","#ead995","#1e293b","."],
+        [".","#1e293b","#475569","#475569","#475569","#475569","#1e293b","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#1e293b","#475569","#475569","#475569","#475569","#1e293b","."],
+        [".",".","#1e293b","#1e293b","#1e293b","#1e293b",".","#1e293b","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#1e293b",".","#1e293b","#1e293b","#1e293b","#1e293b",".","."],
+        [".",".",".",".",".",".",".","#1e293b","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#111111","#1e293b",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".","#1e293b","#111111","#111111","#111111","#1e293b","#1e293b",".",".",".",".","#1e293b","#111111","#111111","#111111","#111111","#1e293b",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".","#1e293b","#111111","#111111","#111111","#111111","#111111","#111111","#1e293b",".",".","#1e293b","#111111","#111111","#111111","#111111","#111111","#111111","#1e293b",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".","#1e293b","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#1e293b",".",".","#1e293b","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#e2e8f0","#1e293b",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b",".",".","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b","#1e293b",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".","."],
+        [".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".",".","."]
+      ]
+    };
+
+    // Sistema de Notificação (Toast)
+    window.showToast = function(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-slate-900',
+        error: 'bg-rose-600 text-white border-slate-900',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border-2 shadow-lg text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    };
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Validação e Parse do JSON do Pet Virtual
+    function parseAndValidateSpriteJson(rawString) {
+      let data;
+      try {
+        data = JSON.parse(rawString);
+      } catch (e) {
+        throw new Error("O texto não é um JSON válido. Verifique se copiou o arquivo inteiro.");
+      }
+
+      if (!data || typeof data !== 'object' || !Array.isArray(data.grid)) {
+        throw new Error("Formato inválido: o JSON precisa conter a matriz 'grid'.");
+      }
+
+      const size = Number(data.size) || data.grid.length;
+      if (size < 8 || size > 64 || data.grid.length !== size) {
+        throw new Error(`Tamanho de grade inválido (${data.grid.length}x${data.grid.length}). Esperado matriz quadrada como 16x16 ou 32x32.`);
+      }
+
+      for (let r = 0; r < size; r++) {
+        if (!Array.isArray(data.grid[r]) || data.grid[r].length !== size) {
+          throw new Error(`A linha ${r + 1} da matriz está incompleta.`);
+        }
+      }
+
+      return {
+        version: data.version || 2,
+        size: size,
+        baseChar: data.baseChar || 'custom',
+        savedAt: data.savedAt || new Date().toISOString(),
+        grid: data.grid
+      };
+    }
+
+    // Desenha o sprite em um elemento <canvas>
+    function renderSpriteToCanvas(canvas, spriteData, scaleMultiplier = null) {
+      const size = spriteData.size || spriteData.grid.length;
+      const ctx = canvas.getContext('2d');
+      if (scaleMultiplier) {
+        canvas.width = size * scaleMultiplier;
+        canvas.height = size * scaleMultiplier;
+      }
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const cellW = canvas.width / size;
+      const cellH = canvas.height / size;
+
+      for (let y = 0; y < size; y++) {
+        const row = spriteData.grid[y];
+        for (let x = 0; x < size; x++) {
+          const color = row[x];
+          if (color && color !== '.' && color !== 'transparent') {
+            ctx.fillStyle = color;
+            // Math.floor/ceil evita linhas fantasma entre pixels em telas Retina
+            const px = Math.floor(x * cellW);
+            const py = Math.floor(y * cellH);
+            const pw = Math.ceil((x + 1) * cellW) - px;
+            const ph = Math.ceil((y + 1) * cellH) - py;
+            ctx.fillRect(px, py, pw, ph);
+          }
+        }
+      }
+    }
+
+    // Gera código amigável de 6 caracteres para a sala
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    // Atualiza URL sem recarregar a página
+    function setUrlRoomParam(roomId) {
+      try {
+        const url = new URL(window.location.href);
+        if (roomId) {
+          url.searchParams.set('room', roomId);
+        } else {
+          url.searchParams.delete('room');
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        // Fallback em ambientes restritos
+      }
+    }
+
+    // Adiciona sala à lista recente da sessão
+    function trackRecentRoom(roomObj) {
+      const idx = recentRoomsMemory.findIndex(r => r.id === roomObj.id);
+      if (idx > -1) recentRoomsMemory.splice(idx, 1);
+      recentRoomsMemory.unshift(roomObj);
+      renderRecentRooms();
+    }
+
+    function renderRecentRooms() {
+      const section = document.getElementById('recent-rooms-section');
+      const list = document.getElementById('recent-rooms-list');
+      if (recentRoomsMemory.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      list.innerHTML = recentRoomsMemory.map(r => `
+        <button onclick="enterRoom('${escapeHtml(r.id)}')" class="text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-slate-50 hover:bg-indigo-50/40 transition flex flex-col justify-between">
+          <span class="font-bold text-slate-900 text-sm truncate w-full">${escapeHtml(r.name)}</span>
+          <div class="flex items-center justify-between w-full mt-2">
+            <span class="text-xs font-mono bg-slate-200 text-slate-800 px-2 py-0.5 rounded">${escapeHtml(r.id)}</span>
+            <span class="text-xs text-indigo-600 font-semibold">Abrir →</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // Garante que a sala de demonstração exista com o sprite do robô
+    async function ensureDemoRoomSeeded() {
+      if (!currentUser || !db) return;
+      const demoRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', 'DEMO-PET');
+      const snap = await getDoc(demoRef);
+      if (!snap.exists()) {
+        await setDoc(demoRef, {
+          name: 'Sala de Demonstração — Pet Virtual',
+          teacher: 'Exemplo da Turma',
+          scenery: {
+            themeId: 'dark-grid',
+            customBg: '#1e1b4b',
+            customAccent: '#4f46e5'
+          },
+          createdAt: new Date().toISOString(),
+          createdBy: currentUser.uid
+        });
+        const spritesCol = collection(db, 'artifacts', appId, 'public', 'data', 'room_sprites');
+        await addDoc(spritesCol, {
+          roomId: 'DEMO-PET',
+          charName: 'RoboDourado 32x32',
+          creators: 'Turma Piloto',
+          description: 'Robô explorador em tons dourados e azul criado no editor Pet Virtual 32x32!',
+          spriteJson: JSON.stringify(SAMPLE_ROBOT_JSON),
+          createdAt: new Date().toISOString(),
+          authorUid: currentUser.uid
+        });
+      }
+    }
+
+    // Aplica o cenário visual na página inteira e nos palcos dos sprites
+    function applySceneryToUI(scenery) {
+      currentRoomScenery = {
+        themeId: scenery?.themeId || 'dark-grid',
+        customBg: scenery?.customBg || '#1e1b4b',
+        customAccent: scenery?.customAccent || '#4f46e5'
+      };
+
+      const body = document.body;
+      // Limpa classes de temas anteriores
+      SCENERY_THEMES.forEach(t => {
+        if (t.bodyClass) body.classList.remove(t.bodyClass);
+      });
+      body.style.background = '';
+      body.style.backgroundColor = '';
+      body.style.backgroundImage = '';
+
+      if (!currentRoomId) {
+        // Na tela inicial, mantém o fundo claro padrão
+        return;
+      }
+
+      if (currentRoomScenery.themeId === 'custom') {
+        body.style.background = `linear-gradient(135deg, ${currentRoomScenery.customBg} 0%, ${currentRoomScenery.customAccent} 100%)`;
+      } else {
+        const themeObj = SCENERY_THEMES.find(t => t.id === currentRoomScenery.themeId) || SCENERY_THEMES[0];
+        if (themeObj.bodyClass) {
+          body.classList.add(themeObj.bodyClass);
+        }
+      }
+
+      // Atualiza os palcos dos cards já renderizados
+      document.querySelectorAll('.sprite-stage').forEach(stageEl => {
+        applySceneryToStageElement(stageEl, currentRoomScenery);
+      });
+    }
+
+    function applySceneryToStageElement(stageEl, scenery) {
+      SCENERY_THEMES.forEach(t => {
+        if (t.stageClass) stageEl.classList.remove(t.stageClass);
+      });
+      stageEl.classList.remove('checkerboard');
+      stageEl.style.background = '';
+
+      if (scenery.themeId === 'custom') {
+        stageEl.style.background = `radial-gradient(circle at center, ${scenery.customAccent} 0%, ${scenery.customBg} 100%)`;
+      } else {
+        const themeObj = SCENERY_THEMES.find(t => t.id === scenery.themeId) || SCENERY_THEMES[0];
+        if (themeObj.stageClass) {
+          stageEl.classList.add(themeObj.stageClass);
+        } else {
+          stageEl.classList.add('checkerboard');
+        }
+      }
+    }
+
+    // Atualiza a interface conforme o estado de Administrador (Ativo vs Inativo)
+    function updateAdminUIState() {
+      const btnToggle = document.getElementById('btn-admin-toggle');
+      const btnLabel = document.getElementById('admin-btn-label');
+      const lockIcon = document.getElementById('admin-lock-icon');
+      const activeBadge = document.getElementById('admin-active-badge');
+      const btnEditScenery = document.getElementById('btn-edit-scenery');
+
+      if (isAdminAuthenticated) {
+        btnToggle.className = 'px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm rounded-lg border-2 border-slate-800 retro-shadow-sm flex items-center gap-1.5 transition active:translate-y-0.5';
+        btnLabel.textContent = 'Sair do Admin';
+        lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>';
+        lockIcon.classList.remove('text-slate-600');
+        lockIcon.classList.add('text-amber-300');
+
+        if (activeBadge) activeBadge.classList.remove('hidden');
+        if (btnEditScenery) btnEditScenery.classList.remove('hidden');
+      } else {
+        btnToggle.className = 'px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm rounded-lg border-2 border-slate-800 retro-shadow-sm flex items-center gap-1.5 transition active:translate-y-0.5';
+        btnLabel.textContent = 'Modo Admin';
+        lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>';
+        lockIcon.classList.remove('text-amber-300');
+        lockIcon.classList.add('text-slate-600');
+
+        if (activeBadge) activeBadge.classList.add('hidden');
+        if (btnEditScenery) btnEditScenery.classList.add('hidden');
+      }
+
+      // Re-renderiza a galeria se estiver dentro de uma sala para exibir/ocultar botões de excluir
+      if (currentRoomId) {
+        renderSpritesGallery(cachedRoomSprites);
+      }
+    }
+
+    // Controles de Login / Logout do Administrador
+    window.handleAdminButtonClick = function() {
+      if (isAdminAuthenticated) {
+        isAdminAuthenticated = false;
+        sessionStorage.removeItem('digisala_admin_auth');
+        updateAdminUIState();
+        showToast('Modo Administrador desativado.', 'info');
+      } else {
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-password-error').classList.add('hidden');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 50);
+      }
+    };
+
+    window.closeAdminLoginModal = function() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    };
+
+    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inputVal = document.getElementById('admin-password-input').value;
+      const errorEl = document.getElementById('admin-password-error');
+
+      if (inputVal === ADMIN_SECRET) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem('digisala_admin_auth', 'true');
+        closeAdminLoginModal();
+        updateAdminUIState();
+        showToast('Modo Admin ativado! Controles liberados.', 'success');
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    });
+
+    // Modal de Edição de Cenário (Exclusivo Admin)
+    window.openSceneryModal = function() {
+      if (!isAdminAuthenticated) {
+        showToast('Acesso restrito ao Administrador.', 'error');
+        return;
+      }
+      selectedModalScenery = { ...currentRoomScenery };
+      document.getElementById('custom-bg-color').value = selectedModalScenery.customBg;
+      document.getElementById('custom-bg-hex').textContent = selectedModalScenery.customBg.toUpperCase();
+      document.getElementById('custom-accent-color').value = selectedModalScenery.customAccent;
+      document.getElementById('custom-accent-hex').textContent = selectedModalScenery.customAccent.toUpperCase();
+
+      renderSceneryPresetsInModal();
+      document.getElementById('scenery-modal').classList.remove('hidden');
+    };
+
+    window.closeSceneryModal = function() {
+      document.getElementById('scenery-modal').classList.add('hidden');
+    };
+
+    function renderSceneryPresetsInModal() {
+      const grid = document.getElementById('scenery-presets-grid');
+      const customBox = document.getElementById('custom-scenery-controls');
+
+      if (selectedModalScenery.themeId === 'custom') {
+        customBox.classList.remove('hidden');
+      } else {
+        customBox.classList.add('hidden');
+      }
+
+      grid.innerHTML = SCENERY_THEMES.map(theme => {
+        const isSelected = selectedModalScenery.themeId === theme.id;
+        const customStyle = theme.id === 'custom'
+          ? `style="background: linear-gradient(135deg, ${selectedModalScenery.customBg} 0%, ${selectedModalScenery.customAccent} 100%);"`
+          : '';
+        return `
+          <button
+            type="button"
+            onclick="selectSceneryPreset('${theme.id}')"
+            class="text-left p-3 rounded-xl border-2 transition flex items-center gap-3 ${isSelected ? 'border-purple-600 bg-purple-50/70 ring-2 ring-purple-300' : 'border-slate-200 hover:border-slate-400 bg-white'}"
+          >
+            <div ${customStyle} class="w-12 h-12 rounded-lg border border-slate-800 shrink-0 ${theme.previewClass}"></div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(theme.name)}</div>
+              <div class="text-[11px] text-slate-500 line-clamp-2 leading-tight mt-0.5">${escapeHtml(theme.desc)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectSceneryPreset = function(themeId) {
+      selectedModalScenery.themeId = themeId;
+      renderSceneryPresetsInModal();
+    };
+
+    document.getElementById('custom-bg-color').addEventListener('input', (e) => {
+      selectedModalScenery.customBg = e.target.value;
+      document.getElementById('custom-bg-hex').textContent = e.target.value.toUpperCase();
+      renderSceneryPresetsInModal();
+    });
+
+    document.getElementById('custom-accent-color').addEventListener('input', (e) => {
+      selectedModalScenery.customAccent = e.target.value;
+      document.getElementById('custom-accent-hex').textContent = e.target.value.toUpperCase();
+      renderSceneryPresetsInModal();
+    });
+
+    window.saveRoomScenery = async function() {
+      if (!isAdminAuthenticated || !currentRoomId || !currentUser) return;
+      const btn = document.getElementById('btn-save-scenery');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      try {
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+        await updateDoc(roomRef, {
+          scenery: {
+            themeId: selectedModalScenery.themeId,
+            customBg: selectedModalScenery.customBg,
+            customAccent: selectedModalScenery.customAccent
+          }
+        });
+        closeSceneryModal();
+        showToast('Cenário da sala atualizado para todos!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao salvar cenário da sala.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Cenário para a Turma';
+      }
+    };
+
+    // Navegação: Voltar para tela inicial
+    window.goHome = function() {
+      if (unsubscribeSprites) {
+        unsubscribeSprites();
+        unsubscribeSprites = null;
+      }
+      if (unsubscribeRoomDoc) {
+        unsubscribeRoomDoc();
+        unsubscribeRoomDoc = null;
+      }
+      currentRoomId = null;
+      cachedRoomSprites = [];
+      currentGalleryPage = 1;
+      applySceneryToUI(null);
+      setUrlRoomParam(null);
+      document.getElementById('room-view').classList.add('hidden');
+      document.getElementById('header-room-controls').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+    };
+
+    // Navegação: Entrar em uma sala pelo código
+    window.enterRoom = async function(rawCode) {
+      if (!currentUser) {
+        showToast('Aguarde a conexão com o servidor...', 'info');
+        return;
+      }
+      const code = rawCode.trim().toUpperCase();
+      if (!code) return;
+
+      currentGalleryPage = 1;
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('loading-screen').classList.remove('hidden');
+
+      try {
+        if (code === 'DEMO-PET') {
+          await ensureDemoRoomSeeded();
+        }
+
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+        const roomSnap = await getDoc(roomRef);
+
+        if (!roomSnap.exists()) {
+          document.getElementById('loading-screen').classList.add('hidden');
+          document.getElementById('home-view').classList.remove('hidden');
+          showToast(`Sala "${code}" não encontrada. Verifique o código digitado.`, 'error');
+          return;
+        }
+
+        const roomData = roomSnap.data();
+        currentRoomId = code;
+        setUrlRoomParam(code);
+        trackRecentRoom({ id: code, name: roomData.name });
+
+        // Atualiza UI da Sala
+        document.getElementById('display-room-code').textContent = code;
+        document.getElementById('display-room-name').textContent = roomData.name;
+        document.getElementById('display-room-meta').textContent = roomData.teacher
+          ? `Organizada por ${roomData.teacher} • Compartilhe o link para as alunas publicarem`
+          : `Compartilhe o link ou o código ${code} para as alunas publicarem`;
+
+        applySceneryToUI(roomData.scenery);
+        updateAdminUIState();
+
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('room-view').classList.remove('hidden');
+        document.getElementById('header-room-controls').classList.remove('hidden');
+
+        subscribeToRoomDocument(code);
+        subscribeToRoomSprites(code);
+      } catch (err) {
+        console.error(err);
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('home-view').classList.remove('hidden');
+        showToast('Erro ao carregar a sala. Tente novamente.', 'error');
+      }
+    };
+
+    // Escuta em tempo real alterações na sala (ex: cenário de fundo alterado pelo Admin)
+    function subscribeToRoomDocument(roomId) {
+      if (unsubscribeRoomDoc) unsubscribeRoomDoc();
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomId);
+      unsubscribeRoomDoc = onSnapshot(
+        roomRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            applySceneryToUI(data.scenery);
+          }
+        },
+        (error) => {
+          console.error('Erro ao sincronizar configurações da sala:', error);
+        }
+      );
+    }
+
+    // Escuta em tempo real os sprites da sala no Firestore
+    function subscribeToRoomSprites(roomId) {
+      if (unsubscribeSprites) unsubscribeSprites();
+
+      const spritesCol = collection(db, 'artifacts', appId, 'public', 'data', 'room_sprites');
+      unsubscribeSprites = onSnapshot(
+        spritesCol,
+        (snapshot) => {
+          const roomSprites = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data.roomId === roomId) {
+              roomSprites.push({ id: docSnap.id, ...data });
+            }
+          });
+
+          // Ordena em memória pelos mais recentes primeiro
+          roomSprites.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+          cachedRoomSprites = roomSprites;
+          renderSpritesGallery(roomSprites);
+        },
+        (error) => {
+          console.error('Erro ao sincronizar sprites:', error);
+          showToast('Erro de permissão ou conexão ao carregar personagens.', 'error');
+        }
+      );
+    }
+
+    // Controle de Paginação da Grade 3x3
+    window.changeGalleryPage = function(delta) {
+      const totalPages = Math.max(1, Math.ceil(cachedRoomSprites.length / ITEMS_PER_PAGE));
+      const nextPage = currentGalleryPage + delta;
+      if (nextPage >= 1 && nextPage <= totalPages) {
+        currentGalleryPage = nextPage;
+        renderSpritesGallery(cachedRoomSprites);
+        document.getElementById('sprites-grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    // Renderiza os cards na galeria (3x3 compacto)
+    function renderSpritesGallery(sprites) {
+      const grid = document.getElementById('sprites-grid');
+      const emptyState = document.getElementById('empty-gallery');
+      const countBadge = document.getElementById('sprites-count');
+      const paginationControls = document.getElementById('pagination-controls');
+
+      countBadge.textContent = sprites.length;
+
+      if (sprites.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        paginationControls.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      const totalPages = Math.max(1, Math.ceil(sprites.length / ITEMS_PER_PAGE));
+      if (currentGalleryPage > totalPages) currentGalleryPage = totalPages;
+
+      if (sprites.length > ITEMS_PER_PAGE) {
+        paginationControls.classList.remove('hidden');
+        document.getElementById('pagination-info').textContent = `Página ${currentGalleryPage} de ${totalPages}`;
+        document.getElementById('btn-prev-page').disabled = currentGalleryPage <= 1;
+        document.getElementById('btn-next-page').disabled = currentGalleryPage >= totalPages;
+      } else {
+        paginationControls.classList.add('hidden');
+      }
+
+      const startIdx = (currentGalleryPage - 1) * ITEMS_PER_PAGE;
+      const pageSprites = sprites.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      grid.innerHTML = '';
+
+      pageSprites.forEach((item) => {
+        let parsed = null;
+        try {
+          parsed = parseAndValidateSpriteJson(item.spriteJson);
+        } catch (e) {
+          return;
+        }
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-xl border-2 border-slate-800 retro-shadow-sm overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5';
+
+        const sizeLabel = `${parsed.size}x${parsed.size}`;
+
+        // Botão de excluir renderizado APENAS se o Modo Admin estiver ativo
+        const adminDeleteButtonHtml = isAdminAuthenticated
+          ? `<button
+              type="button"
+              title="Excluir publicação (Admin)"
+              class="delete-sprite-btn px-2 py-0.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-700 rounded-md text-[10px] font-bold flex items-center gap-1 transition"
+            >
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>Excluir</span>
+            </button>`
+          : '';
+
+        card.innerHTML = `
+          <div>
+            <!-- Topo do Card estilo Cartucho -->
+            <div class="px-3 py-1.5 bg-slate-100 border-b-2 border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono font-bold text-slate-600 bg-white px-1.5 py-0.5 rounded border border-slate-300">
+                ${sizeLabel} PX
+              </span>
+              ${adminDeleteButtonHtml}
+            </div>
+
+            <!-- Área de Exibição do Sprite (Palco compacto 3x3) -->
+            <div class="sprite-stage p-3 checkerboard border-b-2 border-slate-800 flex items-center justify-center transition-all duration-300">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                <canvas width="128" height="128" class="pixel-canvas w-full h-full drop-shadow-md"></canvas>
+              </div>
+            </div>
+
+            <!-- Informações do Personagem -->
+            <div class="p-3.5 space-y-1.5">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 leading-snug truncate" title="${escapeHtml(item.charName)}">${escapeHtml(item.charName)}</h3>
+                <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-semibold max-w-full">
+                  <span>🎨</span>
+                  <span class="truncate" title="${escapeHtml(item.creators)}">${escapeHtml(item.creators)}</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed break-words line-clamp-2" title="${escapeHtml(item.description)}">
+                ${escapeHtml(item.description)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Ações de Download -->
+          <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 flex items-center gap-2">
+            <button type="button" class="btn-download-png flex-1 py-1.5 px-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold rounded-lg border border-slate-800 flex items-center justify-center gap-1 transition">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>PNG</span>
+            </button>
+            <button type="button" class="btn-download-json py-1.5 px-2.5 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-bold rounded-lg border border-slate-300 flex items-center justify-center gap-1 transition">
+              <span>.JSON</span>
+            </button>
+          </div>
+        `;
+
+        // Aplica o cenário atual da sala ao palco do card
+        const stageEl = card.querySelector('.sprite-stage');
+        applySceneryToStageElement(stageEl, currentRoomScenery);
+
+        // Renderiza o pixel art no canvas do card
+        const canvas = card.querySelector('canvas');
+        renderSpriteToCanvas(canvas, parsed);
+
+        // Botão Baixar PNG em alta resolução (512x512 nítido)
+        card.querySelector('.btn-download-png').addEventListener('click', () => {
+          const exportCanvas = document.createElement('canvas');
+          const exportScale = Math.max(1, Math.floor(512 / parsed.size));
+          renderSpriteToCanvas(exportCanvas, parsed, exportScale);
+          const link = document.createElement('a');
+          const safeName = item.charName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'sprite';
+          link.download = `${safeName}.png`;
+          link.href = exportCanvas.toDataURL('image/png');
+          link.click();
+          showToast('Imagem PNG baixada!', 'success');
+        });
+
+        // Botão Baixar JSON original
+        card.querySelector('.btn-download-json').addEventListener('click', () => {
+          const blob = new Blob([item.spriteJson], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const safeName = item.charName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'sprite';
+          link.download = `${safeName}.json`;
+          link.href = url;
+          link.click();
+          URL.revokeObjectURL(url);
+          showToast('Arquivo .JSON baixado!', 'success');
+        });
+
+        // Botão Excluir (disponível apenas para Administrador)
+        const deleteBtn = card.querySelector('.delete-sprite-btn');
+        if (deleteBtn) {
+          deleteBtn.addEventListener('click', () => {
+            openDeleteModal(item.id, item.charName);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Copiar link direto da sala
+    window.copyRoomLink = function() {
+      if (!currentRoomId) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('room', currentRoomId);
+      const shareUrl = url.toString();
+
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Link copiado! Código da sala: ${currentRoomId}`, 'success');
+      } catch (e) {
+        showToast(`Código da sala: ${currentRoomId}`, 'info');
+      }
+      document.body.removeChild(tempInput);
+    };
+
+    // Controles do Modal de Publicação
+    window.openPublishModal = function() {
+      parsedSpriteData = null;
+      document.getElementById('publish-form').reset();
+      document.getElementById('json-error-msg').classList.add('hidden');
+      document.getElementById('preview-status').textContent = 'Envie ou cole o arquivo .json abaixo';
+      const canvas = document.getElementById('preview-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById('publish-modal').classList.remove('hidden');
+    };
+
+    window.closePublishModal = function() {
+      document.getElementById('publish-modal').classList.add('hidden');
+    };
+
+    // Atualização em tempo real do Preview ao digitar/colar ou subir arquivo JSON
+    function handleJsonInputUpdate(rawText) {
+      const errorEl = document.getElementById('json-error-msg');
+      const statusEl = document.getElementById('preview-status');
+      const canvas = document.getElementById('preview-canvas');
+      const ctx = canvas.getContext('2d');
+
+      if (!rawText.trim()) {
+        parsedSpriteData = null;
+        errorEl.classList.add('hidden');
+        statusEl.textContent = 'Envie ou cole o arquivo .json abaixo';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+
+      try {
+        const data = parseAndValidateSpriteJson(rawText);
+        parsedSpriteData = data;
+        errorEl.classList.add('hidden');
+        renderSpriteToCanvas(canvas, data);
+        statusEl.textContent = `Sprite ${data.size}x${data.size} pronto!`;
+        statusEl.className = 'text-xs font-semibold text-emerald-700 mt-2 text-center';
+      } catch (err) {
+        parsedSpriteData = null;
+        errorEl.textContent = err.message;
+        errorEl.classList.remove('hidden');
+        statusEl.textContent = 'Aguardando JSON válido';
+        statusEl.className = 'text-xs text-rose-600 mt-2 text-center';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    document.getElementById('json-text-input').addEventListener('input', (e) => {
+      handleJsonInputUpdate(e.target.value);
+    });
+
+    document.getElementById('json-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const content = evt.target.result;
+        document.getElementById('json-text-input').value = content;
+        handleJsonInputUpdate(content);
+      };
+      reader.readAsText(file);
+    });
+
+    // Submissão: Criar Nova Sala
+    document.getElementById('create-room-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const name = document.getElementById('new-room-name').value.trim();
+      const teacher = document.getElementById('new-room-teacher').value.trim();
+      if (!name) return;
+
+      const btn = document.getElementById('btn-create-room');
+      btn.disabled = true;
+      btn.textContent = 'Criando sala...';
+
+      try {
+        const code = generateRoomCode();
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+        await setDoc(roomRef, {
+          name,
+          teacher,
+          scenery: {
+            themeId: 'dark-grid',
+            customBg: '#1e1b4b',
+            customAccent: '#4f46e5'
+          },
+          createdAt: new Date().toISOString(),
+          createdBy: currentUser.uid
+        });
+
+        showToast(`Sala "${name}" criada com sucesso!`, 'success');
+        document.getElementById('create-room-form').reset();
+        await enterRoom(code);
+      } catch (err) {
+        console.error(err);
+        showToast('Não foi possível criar a sala. Tente novamente.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Criar Sala e Gerar Link';
+      }
+    });
+
+    // Submissão: Entrar em Sala Existente
+    document.getElementById('join-room-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('join-room-code').value.trim();
+      if (code) {
+        await enterRoom(code);
+      }
+    });
+
+    // Submissão: Publicar Personagem na Sala
+    document.getElementById('publish-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser || !currentRoomId) return;
+
+      if (!parsedSpriteData) {
+        showToast('Por favor, carregue ou cole um arquivo .json válido primeiro.', 'error');
+        return;
+      }
+
+      const charName = document.getElementById('char-name').value.trim();
+      const creators = document.getElementById('char-creators').value.trim();
+      const description = document.getElementById('char-desc').value.trim();
+
+      const btn = document.getElementById('btn-submit-sprite');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+
+      try {
+        const spritesCol = collection(db, 'artifacts', appId, 'public', 'data', 'room_sprites');
+        await addDoc(spritesCol, {
+          roomId: currentRoomId,
+          charName,
+          creators,
+          description,
+          spriteJson: JSON.stringify(parsedSpriteData),
+          createdAt: new Date().toISOString(),
+          authorUid: currentUser.uid
+        });
+
+        closePublishModal();
+        showToast(`"${charName}" publicado na galeria!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao publicar personagem. Tente novamente.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar na Galeria';
+      }
+    });
+
+    // Modal de Exclusão (Protegido por Modo Admin)
+    function openDeleteModal(spriteId, charName) {
+      if (!isAdminAuthenticated) {
+        showToast('Apenas o administrador pode excluir publicações.', 'error');
+        return;
+      }
+      spriteToDeleteId = spriteId;
+      document.getElementById('delete-target-name').textContent = charName;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    window.closeDeleteModal = function() {
+      spriteToDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    };
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+      if (!currentUser || !spriteToDeleteId || !isAdminAuthenticated) return;
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'room_sprites', spriteToDeleteId);
+        await deleteDoc(docRef);
+        showToast('Personagem removido pelo administrador.', 'info');
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao excluir personagem.', 'error');
+      } finally {
+        closeDeleteModal();
+      }
+    });
+
+    // Inicialização Firebase Auth e Roteamento Inicial
+    async function initApp() {
+      if (!firebaseConfig) {
+        document.getElementById('loading-screen').innerHTML = `
+          <p class="text-rose-600 font-semibold">Configuração do banco de dados indisponível neste ambiente.</p>
+        `;
+        return;
+      }
+
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error('Erro na autenticação:', err);
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
+        currentUser = user;
+
+        // Verifica se há ?room=CODIGO na URL
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = params.get('room');
+
+        if (roomParam) {
+          await enterRoom(roomParam);
+        } else {
+          document.getElementById('loading-screen').classList.add('hidden');
+          document.getElementById('home-view').classList.remove('hidden');
+        }
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
